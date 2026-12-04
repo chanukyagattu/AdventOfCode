@@ -43,10 +43,28 @@ public class Day3_Full {
         System.out.println("2026 day 3 first half of this puzzle result.");
         System.out.println("Total no of Squares: " + count);
 
-
+        int rows = grid.length, cols = grid[0].length;
+        long shiftedSquareCounter = 0;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (!tree(grid, r, c)) continue;
+                for (int a = 1; c + a < cols; a++) {
+                    for (int b = 0; r + a + b < rows && c - b >= 0; b++) {
+                        if (tree(grid, r + b, c + a)
+                                && tree(grid, r + a + b, c + a - b)
+                                && tree(grid, r + a, c - b)) {
+                            shiftedSquareCounter++;
+                        }
+                    }
+                }
+            }
+        }
 
         System.out.println("2026 day 3 second half of this puzzle result2.");
-        System.out.println("Product of 3 least common IDs: " );
+        System.out.println("Product of 3 least common IDs: " + shiftedSquareCounter);
     }
 
+    static boolean tree(char[][] grid, int r, int c) {
+        return grid[r][c] == '#';
+    }
 }
