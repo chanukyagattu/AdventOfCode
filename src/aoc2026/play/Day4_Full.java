@@ -8,11 +8,13 @@ public class Day4_Full {
     public static void main(String[] args) {
         String filePath = "src/aoc2026/input/files/day4_ip.txt";
         long total = 0;
+        StringBuilder sb = new StringBuilder();
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.isBlank()) continue;
+                sb.append(line.trim());
                 for (int len = 1; len <= line.length(); len++) {
                     if (works(line, len)) {
                         total += len;   // smallest working length for this line
@@ -20,15 +22,26 @@ public class Day4_Full {
                     }
                 }
             }
+
+            System.out.println("2026 day 4 first half of this puzzle result.");
+            System.out.println("Total no of Instructions: " + total);
+
+            String barcode = sb.toString();
+        // Puzzle 2: same search as Puzzle 1, on the whole thing
+            int answer = barcode.length();
+            for (int len = 1; len <= barcode.length(); len++) {
+                if (works(barcode, len)) {
+                    answer = len;
+                    break;
+                }
+            }
+
+            System.out.println("2026 day 4 second half of this puzzle result2.");
+            System.out.println("Total no of Instructions: " + answer);
+
         } catch (Exception e) {
             System.out.println("2026 day 4 Exception occurred: " + e);
         }
-
-        System.out.println("2026 day 4 first half of this puzzle result.");
-        System.out.println("Total no of Instructions: " + total);
-
-        System.out.println("2026 day 4 second half of this puzzle result2.");
-        System.out.println("Product of 4 least common IDs: " );
     }
 
     static boolean works(String s, int len) {
